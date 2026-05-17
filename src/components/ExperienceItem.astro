@@ -1,0 +1,36 @@
+---
+interface Props {
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+  skills: string[];
+}
+
+const { role, company, period, description, skills } = Astro.props;
+---
+<div class="relative pl-8 border-l border-slate-800 last:border-0 pb-12 group">
+  <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-900 border-2 border-slate-700 group-hover:border-cyan-400 group-hover:bg-cyan-950 transition-colors duration-300"></div>
+
+  <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-1">
+    <div>
+      <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">{role}</h3>
+      <p class="text-slate-400 font-medium text-sm">{company}</p>
+    </div>
+    <span class="text-xs font-mono text-slate-500 bg-slate-900/60 border border-slate-800/80 px-2.5 py-1 rounded-md md:self-start">
+      {period}
+    </span>
+  </div>
+
+  <p class="mt-4 text-slate-400 text-sm leading-relaxed whitespace-pre-line">
+    {description}
+  </p>
+
+  <div class="flex flex-wrap gap-1.5 mt-4">
+    {skills.map((skill) => (
+      <span class="text-xs font-mono bg-slate-900 text-slate-400 border border-slate-800 px-2 py-0.5 rounded">
+        {skill}
+      </span>
+    ))}
+  </div>
+</div>

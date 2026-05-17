@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+  type: 'DevOps' | 'FullStack' | 'SysAdmin';
+}
+
+const { title, description, tags, type } = Astro.props;
+
+// Cambiar color del badge según el tipo de proyecto
+const typeColors = {
+  DevOps: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+  SysAdmin: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  FullStack: 'bg-violet-500/10 text-violet-400 border-violet-500/20'
+};
+---
+<div class="bg-[#111827]/40 border border-slate-800/80 rounded-2xl p-6 hover:border-slate-700 hover:bg-[#111827]/60 transition-all duration-300 flex flex-col justify-between group">
+  <div>
+    <div class="flex justify-between items-start mb-4">
+      <span class={`text-xs px-2.5 py-0.5 rounded-full border font-mono ${typeColors[type]}`}>
+        {type}
+      </span>
+    </div>
+
+    <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors duration-300">
+      {title}
+    </h3>
+
+    <p class="text-slate-400 mt-3 text-sm leading-relaxed">
+      {description}
+    </p>
+  </div>
+
+  <div class="flex flex-wrap gap-1.5 mt-6 pt-4 border-t border-slate-900">
+    {tags.map((tag) => (
+      <span class="text-xs font-mono text-slate-500">#{tag}</span>
+    ))}
+  </div>
+</div>

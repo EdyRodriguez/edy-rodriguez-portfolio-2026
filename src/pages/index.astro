@@ -1,17 +1,134 @@
 ---
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import '../styles/global.css';
+const portfolioTitle = "Edgar Rodriguez | DevOps & Software Engineer";
 
+// Datos de tu experiencia real organizados estratégicamente
+const experiences = [
+	{
+    role: "Integration Specialist & Higher Education Consultant",
+    company: "Artifexit",
+    period: "Current Role",
+    description: "Acting as a key technical consultant for higher education institutions, specifically leading integration projects for a major university in California. Responsible for architecting and connecting Banner ERP ecosystems with external vendors, ensuring secure, reliable, and high-throughput data flows across distributed environments.",
+    skills: ["Enterprise Integration", "Banner ERP", "System Architecture", "Cloud Consulting"]
+  },
+  {
+    role: "IT Analyst",
+    company: "Tata Consultancy Services (TCS)",
+    period: "Oct 2024 - Present",
+    description: "Led technical workshops and implementation consulting for universities in the US and Canada, guiding clients through complex SaaS migrations within the Ellucian ecosystem.\n\n• Designed and delivered training on installing, configuring, and architecting asynchronous messaging systems using RabbitMQ, Ellucian Ethos APIs, and Tomcat via EMA (Ellucian Messaging Manager).\n• Trained engineering teams on building custom cloud components using React within the Ellucian Experience platform.\n• Facilitated workshops on data integration and pipeline orchestration using Data Connect (Ellucian ETL tool).",
+    skills: ["RabbitMQ", "Apache Tomcat", "SaaS Migration", "ETL Pipelines", "REST APIs", "React"]
+  },
+  {
+    role: "Web Developer",
+    company: "Scio Consulting International",
+    period: "3 Years",
+    description: "Developed and maintained robust, production-grade web applications for enterprise clients. Collaborative work in agile teams, focusing on code quality, state management, and seamless third-party integrations.\n\nKey achievements included optimizing frontend architectures and ensuring clean API communication layers.",
+    skills: ["React", "Angular", "Node.js", "Firebase", "Git", "Agile/Scrum"]
+  },
+  {
+    role: "Freelance Web Developer",
+    company: "Independent",
+    period: "1 Year",
+    description: "Designed, built, and deployed tailored web solutions directly for diverse clients. Managed the complete lifecycle of projects, from gathering requirements and database modeling to deploying applications on live servers and handling domain mapping.",
+    skills: ["Full-Stack Dev", "Database Design", "Nginx", "Linux Administration", "UI/UX"]
+  }
+];
+
+// Datos de tus proyectos (enfocando tu Homelab y tus apps estáticas)
+const projects = [
+  {
+    title: "Infrastructure as Code Portfolio",
+    description: "This very website. Built with Astro for absolute speed and zero runtime overhead. Designed to be containerized with Docker and automatically deployed to AWS using Terraform via a CI/CD workflow.",
+    tags: ["Astro", "Docker", "Terraform", "AWS", "TailwindCSS"],
+    type: "DevOps" as const
+  },
+  {
+    title: "Custom Homelab Server",
+    description: "A self-hosted private cloud built from spare hardware components running OpenMediaVault. Orchestrated containerized microservices like Plex, Nginx Reverse Proxy, and databases (SQL, MongoDB) for local automation and shared utilities.",
+    tags: ["OpenMediaVault", "Docker Compose", "Nginx Proxy", "MongoDB", "Linux"],
+    type: "SysAdmin" as const
+  },
+  {
+    title: "Gaming & Content Web Tools",
+    description: "Full-stack web solutions built out of passion for gaming and livestreaming ecosystems. Features clean interactive UI components, third-party API tracking, and high-performance data visualization elements.",
+    tags: ["React", "Node.js", "API Integration", "TailwindCSS"],
+    type: "FullStack" as const
+  }
+];
 ---
 
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{portfolioTitle}</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="bg-[#0b0f19] text-slate-100 min-h-screen font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+
+		<Navbar />
+
+		<main class="max-w-5xl mx-auto px-6 grid gap-24 md:gap-32 pb-24">
+
+			<Hero />
+
+			<section id="experience" class="scroll-mt-28">
+				<div class="grid md:grid-cols-3 gap-8">
+					<div class="md:col-span-1">
+						<h2 class="text-2xl md:text-3xl font-bold tracking-tight text-white sticky top-28">
+							Professional <span class="text-cyan-400">Journey</span>
+						</h2>
+						<p class="mt-3 text-sm text-slate-400 max-w-xs leading-relaxed">
+							A solid foundation in software engineering, evolving from core web development to automated infrastructure operations.
+						</p>
+					</div>
+					<div class="md:col-span-2 space-y-4">
+						{experiences.map((exp) => (
+							<ExperienceItem {...exp} />
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section id="projects" class="scroll-mt-28">
+				<div class="mb-10">
+					<h2 class="text-2xl md:text-3xl font-bold tracking-tight text-white">
+						Featured <span class="text-cyan-400">Projects</span>
+					</h2>
+					<p class="mt-2 text-sm text-slate-400 max-w-xl">
+						A collection of developments displaying both engineering craftsmanship and autonomous system administration.
+					</p>
+				</div>
+
+				<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+					{projects.map((project) => (
+						<ProjectCard {...project} />
+					))}
+				</div>
+			</section>
+
+			<section id="contact" class="scroll-mt-28 bg-gradient-to-b from-[#111827]/30 to-transparent border border-slate-800/60 rounded-3xl p-8 md:p-12 text-center max-w-3xl mx-auto w-full">
+				<h2 class="text-2xl md:text-4xl font-bold text-white">Let's work together</h2>
+				<p class="mt-4 text-slate-400 text-sm md:text-base max-w-md mx-auto">
+					I am ready to bring solid development skills and DevOps automation practices to your engineering team.
+				</p>
+				<div class="mt-8">
+					<a href="mailto:contact@edyrodriguez.dev" class="inline-block bg-cyan-400 text-slate-950 px-6 py-2.5 rounded-full font-medium shadow-lg shadow-cyan-400/20 hover:bg-cyan-300 hover:shadow-cyan-400/40 transform hover:-translate-y-0.5 transition-all duration-300">
+						Send me an Email
+					</a>
+				</div>
+			</section>
+
+		</main>
+
+		<footer class="border-t border-slate-900 py-8 text-center text-xs font-mono text-slate-500">
+			<p>Made with 💙 by Edy Rodriguez | Built with Astro & Tailwind CSS</p>
+		</footer>
+
 	</body>
 </html>
